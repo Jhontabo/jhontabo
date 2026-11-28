@@ -18,13 +18,10 @@
 <br>
 
 <p align="center">
-  <a href="https://portfolio-nine-sage-61.vercel.app/en/"><img src="https://img.shields.io/badge/Portfolio-0070F3?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://jhontajumbina.dev"><img src="https://img.shields.io/badge/Portfolio-0070F3?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
   <a href="https://www.linkedin.com/in/jhon-tajumbina-8917922a3"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://www.instagram.com/jhon_tajumbina/"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
   <a href="mailto:jhonse.tajumbina@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
-
-<img src="https://hits.sh/github.com/jhontabo.svg?label=Profile%20views&color=38bdf8" alt="Profile views" />
 
 </div>
 
@@ -43,7 +40,7 @@ On the marketing side, I plan, run and optimize **Meta Ads** campaigns that turn
 - 🔭 Building mobile apps with **Flutter** and web platforms with **Laravel** and **Next.js**
 - 🌱 Leveling up in **TypeScript**, **Docker** and **AWS**
 - 💼 Open to freelance work: apps, websites and **Meta Ads** campaigns
-- 📫 Reach me at **jhonse.tajumbina@gmail.com** or on [LinkedIn](https://www.linkedin.com/in/jhon-tajumbina-8917922a3)
+- 📫 Reach me through my [portfolio](https://jhontajumbina.dev) or on [LinkedIn](https://www.linkedin.com/in/jhon-tajumbina-8917922a3)
 
 ---
 
@@ -68,17 +65,7 @@ On the marketing side, I plan, run and optimize **Meta Ads** campaigns that turn
 
 <table>
 <tr>
-<td width="50%" align="center" valign="middle">
-
-<!-- Self-rated radar - edit assets/skills.json, the Charts workflow redraws it -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/radar-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/radar-light.svg">
-  <img src="assets/radar-dark.svg" width="400" alt="Self-rated skill radar chart">
-</picture>
-
-</td>
-<td width="50%" align="center" valign="middle">
+<td width="100%" align="center" valign="middle">
 
 <!-- Live language mix from public repos - refreshed weekly by the Charts workflow -->
 <picture>
