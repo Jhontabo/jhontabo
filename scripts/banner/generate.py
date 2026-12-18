@@ -43,7 +43,7 @@ SEED = 20260214
 
 ROWS = [
     ("Subject", "Jhon Tajumbina"),
-    ("Role", "Software Engineer · Media Buyer"),
+    ("Role", "Software Developer · Tracking & Growth"),
     ("Origin", "Colombia"),
     ("Education", "Ing. de Sistemas · Univ. Mariana"),
     ("Status", "Building + Shipping + Optimizing"),
@@ -348,6 +348,10 @@ def render_svg(
     gear_centroid = gear.mean(axis=0)
     band_ids = rng.integers(0, 94, size=len(portrait))
     noise = rng.normal(0, 4, size=(94, 2))
+    # Staggered fade-in order for the intro dissolve.
+    order = rng.permutation(94)
+    starts = np.empty(94)
+    starts[order] = np.linspace(0.05, 1.2, 94)
     for band in range(94):
         pts = portrait[band_ids == band]
         if not len(pts):
@@ -355,9 +359,14 @@ def render_svg(
         centroid = pts.mean(axis=0)
         delta = (gear_centroid - centroid) * 0.18 + noise[band]
         d = point_path(pts)
+        # One path per band serves both the intro dissolve and the loop, so
+        # the portrait is written to the SVG once instead of twice.
         parts.append(
             f'<path d="{d}" fill="none" stroke="{t["portrait"]}" stroke-width="1" '
-            'opacity=".94">'
+            'opacity="0">'
+            f'<animate attributeName="opacity" begin="{num(starts[band])}s" dur=".8s" '
+            'values="0;.94" fill="freeze"/>'
+            '<animate attributeName="opacity" begin="3.08s" dur=".12s" values=".94;0" fill="freeze"/>'
             f'<animateTransform attributeName="transform" type="translate" begin="{INTRO_SECONDS}s" '
             f'dur="{LOOP_SECONDS}s" repeatCount="indefinite" calcMode="linear" '
             f'keyTimes="{key_times}" values="0 0;0 0;{num(delta[0])} {num(delta[1])};'
@@ -367,35 +376,25 @@ def render_svg(
             'values=".94;.94;0;0;0;0;0;0;.94"/></path>'
         )
 
+    # Every traveller fades in and out on the same schedule, so the opacity
+    # animation lives once on their group instead of on each of them.
+    parts.append(
+        f'<g fill="{t["portrait"]}" opacity="0">'
+        f'<animate attributeName="opacity" begin="{INTRO_SECONDS}s" dur="{LOOP_SECONDS}s" '
+        f'repeatCount="indefinite" calcMode="linear" keyTimes="{key_times}" '
+        f'values="{opacity_values}"/>'
+    )
     for i in range(n):
         positions = animate_values(frames, i)
         parts.append(
-            f'<path d="M-.65-.65h1.3v1.3h-1.3z" fill="{t["portrait"]}">'
+            '<path d="M-.65-.65h1.3v1.3h-1.3z">'
             f'<animateTransform attributeName="transform" type="translate" begin="{INTRO_SECONDS}s" '
             f'dur="{LOOP_SECONDS}s" repeatCount="indefinite" calcMode="linear" '
-            f'keyTimes="{key_times}" values="{positions}"/>'
-            f'<animate attributeName="opacity" begin="{INTRO_SECONDS}s" dur="{LOOP_SECONDS}s" '
-            f'repeatCount="indefinite" calcMode="linear" keyTimes="{key_times}" '
-            f'values="{opacity_values}"/></path>'
+            f'keyTimes="{key_times}" values="{positions}"/></path>'
         )
     parts.append("</g>")
+    parts.append("</g>")
 
-    intro_ids = rng.integers(0, 60, size=len(portrait))
-    order = rng.permutation(60)
-    starts = np.empty(60)
-    starts[order] = np.linspace(0.05, 1.2, 60)
-    for group in range(60):
-        pts = portrait[intro_ids == group]
-        if not len(pts):
-            continue
-        parts.append(
-            f'<path d="{point_path(pts)}" fill="none" stroke="{t["portrait"]}" '
-            'stroke-width="1" opacity="0">'
-            f'<animate attributeName="opacity" begin="{num(starts[group])}s" dur=".8s" '
-            'values="0;1" fill="freeze"/>'
-            '<animate attributeName="opacity" begin="3.08s" dur=".12s" values="1;0" fill="freeze"/>'
-            "</path>"
-        )
     parts.extend(
         [
             "</g>",

@@ -85,7 +85,7 @@ query($login:String!){
 
 
 def fetch_contributions(user: str, token: str | None):
-    """Return (total, current_streak, longest_streak, weeks) or None without a
+    """Return (total, active_days, longest_streak, weeks) or None without a
     token. `weeks` is [(week_start_date, count), ...] oldest first."""
     if not token:
         return None
@@ -109,20 +109,15 @@ def fetch_contributions(user: str, token: str | None):
         run = run + 1 if c > 0 else 0
         longest = max(longest, run)
 
-    # Today counts only if it already has activity; an empty today does not
-    # break a streak that was alive yesterday.
-    current = 0
-    for date, c in reversed(days):
-        if c > 0:
-            current += 1
-        elif date != days[-1][0]:
-            break
+    # Days with at least one contribution. Shown instead of the current streak,
+    # which reads as "0 days" on the profile after any day off.
+    active = sum(1 for _, c in days if c > 0)
     weeks = []
     for w in cal["weeks"]:
         ds = w["contributionDays"]
         weeks.append((dt.date.fromisoformat(ds[0]["date"]),
                       sum(d["contributionCount"] for d in ds)))
-    return cal["totalContributions"], current, longest, weeks
+    return cal["totalContributions"], active, longest, weeks
 
 
 def fetch_languages(repos, token, exclude: set[str]):
@@ -327,9 +322,9 @@ def main(argv=None):
 
     contrib = fetch_contributions(args.user, token)
     if contrib:
-        total, current, longest, weeks = contrib
+        total, active, longest, weeks = contrib
         tiles += [("Contributions (1y)", f"{total:,}"),
-                  ("Current streak", f"{current:,} days"),
+                  ("Active days (1y)", f"{active:,}"),
                   ("Longest streak", f"{longest:,} days")]
     else:
         print("  note: no usable token, skipping contribution tiles", file=sys.stderr)
