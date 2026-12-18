@@ -12,7 +12,7 @@
 
 <!-- NAME / TAGLINE - animated typing -->
 <a href="https://github.com/jhontabo">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2600&pause=1200&color=38BDF8&center=true&vCenter=true&width=880&lines=Jhon+Tajumbina+%E2%80%94+Software+Engineer+%26+Media+Buyer;Flutter+%E2%80%A2+Laravel+%E2%80%A2+React+%E2%80%A2+Next.js;Linux%2C+BSPWM+%26+Neovim;Meta+Ads+for+real+businesses" alt="Jhon Tajumbina — Software Engineer & Media Buyer">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2600&pause=1200&color=38BDF8&center=true&vCenter=true&width=880&lines=Jhon+Tajumbina+%E2%80%94+Software+Developer+%C2%B7+Tracking+%26+Growth;Full-Stack+%E2%80%A2+Mobile+%E2%80%A2+Tracking+%26+Growth;Flutter+%E2%80%A2+Laravel+%E2%80%A2+React+%E2%80%A2+Next.js;Meta+Ads+%2B+Conversions+API+for+real+businesses" alt="Jhon Tajumbina — Software Developer · Tracking & Growth">
 </a>
 
 <br>
@@ -29,11 +29,11 @@
 
 ## 👨‍💻 About me
 
-I'm **Jhon Tajumbina**, a **Systems Engineer** from Colombia and a **Media Buyer / Digital Trafficker**.
+I'm **Jhon Tajumbina**, a **Systems Engineer** and **software developer** from Colombia, working on **tracking and growth**.
 
-I build digital products that solve real problems — mobile apps, websites and custom systems with clean interfaces, solid performance and smooth UX.
+I build custom web and mobile apps with clean interfaces, solid performance and smooth UX, and I connect them to tracking (**Meta Ads**, analytics and the **Conversions API**) so every project can be measured and improved.
 
-On the marketing side, I plan, run and optimize **Meta Ads** campaigns that turn attention into measurable results for businesses and brands. Code + ads means I can ship the product *and* bring it customers.
+Code + ads means I can ship the product *and* bring it customers.
 
 ## ⚡ Right now
 
@@ -41,6 +41,18 @@ On the marketing side, I plan, run and optimize **Meta Ads** campaigns that turn
 - 🌱 Leveling up in **TypeScript**, **Docker** and **AWS**
 - 💼 Open to freelance work: apps, websites and **Meta Ads** campaigns
 - 📫 Reach me through my [portfolio](https://jhontajumbina.dev) or on [LinkedIn](https://www.linkedin.com/in/jhon-tajumbina-8917922a3)
+
+---
+
+## 🚀 Featured projects
+
+| Project | What it does | Stack |
+| --- | --- | --- |
+| [**Registro UCI**](https://github.com/Jhontabo/Registro-UCI) | Mobile app that digitizes the nursing chart of an Intensive Care Unit. [Case study](https://www.jhontajumbina.dev/es/proyectos/registro-uci/) | Flutter · Dart · Firebase |
+| [**InventoryManager**](https://github.com/Jhontabo/InventoryManager) | Inventory, booking and loan management for the Universidad Mariana labs. [Case study](https://www.jhontajumbina.dev/es/proyectos/inventory-manager/) | Laravel · Filament · PHP · MySQL |
+| [**BSPWM Dotfiles**](https://github.com/Jhontabo/ubuntuBspwm) | Bash installer for a complete Linux development environment with BSPWM. | BSPWM · Polybar · Zsh · Bash |
+
+More work and case studies at **[jhontajumbina.dev](https://jhontajumbina.dev)**.
 
 ---
 
@@ -65,7 +77,17 @@ On the marketing side, I plan, run and optimize **Meta Ads** campaigns that turn
 
 <table>
 <tr>
-<td width="100%" align="center" valign="middle">
+<td width="50%" align="center" valign="middle">
+
+<!-- Self-rated skill radar - edit assets/skills.json, redrawn by the Charts workflow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/radar-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/radar-light.svg">
+  <img src="assets/radar-dark.svg" width="400" alt="Skill radar chart: Flutter, Laravel, React, TypeScript, Meta Ads, Linux and UI">
+</picture>
+
+</td>
+<td width="50%" align="center" valign="middle">
 
 <!-- Live language mix from public repos - refreshed weekly by the Charts workflow -->
 <picture>
@@ -94,7 +116,7 @@ On the marketing side, I plan, run and optimize **Meta Ads** campaigns that turn
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img src="assets/stats-dark.svg" width="420" alt="GitHub stats: stars, repos, followers, contributions and streaks">
+  <img src="assets/stats-dark.svg" width="420" alt="GitHub stats: stars, repos, followers, contributions, active days and longest streak">
 </picture>
 
 </td>
