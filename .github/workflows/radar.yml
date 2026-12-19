@@ -25,9 +25,9 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -50,5 +50,14 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/radar-*.svg assets/stats-*.svg assets/languages-*.svg assets/activity-*.svg
-          git diff --staged --quiet || git commit -m "chore: refresh charts"
-          git push
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: refresh charts"
+          # Banner and Charts can run on the same push; if the other one
+          # lands first, rebase onto it (they touch different files) and retry.
+          for attempt in 1 2 3; do
+            git push && exit 0
+            echo "push rejected (attempt $attempt), rebasing on origin/main"
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          exit 1
